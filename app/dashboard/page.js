@@ -2,6 +2,9 @@ import { auth, signOut } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import TodoCheckbox from "@/components/TodoCheckbox";
+import AddTodoForm from "@/components/AddTodoForm";
+import DeleteTodoButton from "@/components/DeleteTodoButton";
+import LogoutButton from "@/components/LogoutButton";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -56,25 +59,12 @@ export default async function DashboardPage() {
       <nav className="nav">
         <h2 style={{ fontWeight: 700 }}>My Tasks</h2>
         <form action={async () => { "use server"; await signOut(); }}>
-          <button type="submit" style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer' }}>
-            Logout
-          </button>
+          <LogoutButton />
         </form>
       </nav>
 
       {/* Add Todo Form */}
-      <form action={addTodo} className="add-todo-form">
-        <input 
-          type="text" 
-          name="task" 
-          placeholder="Add a new task..." 
-          required 
-          className="add-todo-input"
-        />
-        <button type="submit" className="btn" style={{ width: 'auto', padding: '0.75rem 1.5rem' }}>
-          Add
-        </button>
-      </form>
+      <AddTodoForm addTodoAction={addTodo} />
 
       {/* Todo List */}
       <ul className="todo-list">
@@ -90,11 +80,7 @@ export default async function DashboardPage() {
             </form>
             <span className="todo-text">{todo.task}</span>
             <form action={deleteTodo.bind(null, todo.id)}>
-              <button type="submit" className="delete-btn" title="Delete task">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                </svg>
-              </button>
+              <DeleteTodoButton />
             </form>
           </li>
         ))}

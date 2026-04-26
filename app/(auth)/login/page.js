@@ -1,6 +1,7 @@
 import { signIn } from "@/lib/auth";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import AuthButton from "@/components/AuthButton";
 
 export default async function LoginPage({ searchParams }) {
   const params = await searchParams;
@@ -36,7 +37,7 @@ export default async function LoginPage({ searchParams }) {
           <label>Password</label>
           <input type="password" name="password" required placeholder="••••••••" />
         </div>
-        <button type="submit" className="btn">Sign In</button>
+        <AuthButton label="Sign In" loadingLabel="Signing In..." />
       </form>
       <p className="auth-footer">
         Don't have an account? <Link href="/register">Sign Up</Link>

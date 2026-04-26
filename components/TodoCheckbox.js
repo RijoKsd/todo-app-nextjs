@@ -1,10 +1,15 @@
 "use client";
 
+import { useFormStatus } from "react-dom";
+
 export default function TodoCheckbox({ completed }) {
+  const { pending } = useFormStatus();
+
   return (
     <input 
       type="checkbox" 
       defaultChecked={completed} 
+      disabled={pending}
       // This will automatically submit the surrounding form when clicked
       onChange={(e) => e.target.form.requestSubmit()}
       className="todo-checkbox"

@@ -2,6 +2,7 @@ import { query } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import AuthButton from "@/components/AuthButton";
 
 export default function RegisterPage() {
   async function handleRegister(formData) {
@@ -40,7 +41,7 @@ export default function RegisterPage() {
           <label>Password</label>
           <input type="password" name="password" required placeholder="Min. 8 characters" />
         </div>
-        <button type="submit" className="btn">Sign Up</button>
+        <AuthButton label="Sign Up" loadingLabel="Creating Account..." />
       </form>
       <p className="auth-footer">
         Already have an account? <Link href="/login">Login</Link>
